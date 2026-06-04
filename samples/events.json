@@ -1,0 +1,30 @@
+{
+  "tickrate": 64,
+  "events": [
+    {
+      "time": 12.4,
+      "player": "my_player",
+      "type": "kill",
+      "victim": "enemy_1",
+      "weapon": "ak47",
+      "headshot": true
+    },
+    {
+      "time": 27.8,
+      "player": "my_player",
+      "type": "kill",
+      "victim": "enemy_2",
+      "weapon": "m4a1_silencer",
+      "headshot": false
+    },
+    {
+      "time": 31.1,
+      "player": "my_player",
+      "type": "kill",
+      "victim": "enemy_3",
+      "weapon": "m4a1_silencer",
+      "headshot": true,
+      "clutch": true
+    }
+  ]
+}
