@@ -1,7 +1,8 @@
 import argparse
 import json
+import math
 from pathlib import Path
-from typing import List
+from typing import Any, List
 
 from .beat import detect_beats
 from .demo import load_demo_kill_events
@@ -9,6 +10,16 @@ from .events import load_events
 from .ffmpeg import render
 from .models import Clip
 from .planner import plan_clips
+
+
+def sanitize_json(value: Any) -> Any:
+    if isinstance(value, float) and math.isnan(value):
+        return None
+    if isinstance(value, dict):
+        return {key: sanitize_json(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [sanitize_json(item) for item in value]
+    return value
 
 
 def clip_to_dict(clip: Clip) -> dict:
@@ -23,7 +34,7 @@ def clip_to_dict(clip: Clip) -> dict:
         "player": clip.event.player,
         "type": clip.event.type,
         "headshot": clip.event.headshot,
-        "raw": clip.event.raw,
+        "raw": sanitize_json(clip.event.raw),
     }
 
 
